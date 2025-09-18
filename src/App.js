@@ -595,8 +595,7 @@ const CustomerDashboard = () => {
     try {
       let url = `${API}/companions`;
       if (filterByMood) {
-        const moodQuery = JSON.stringify(mood);
-        url += `?mood=${encodeURIComponent(moodQuery)}&filter=moodOnly`;
+        url += `?energy=${mood.energy}&communication=${mood.communication}&activity=${mood.activity}&onlyCompatible=true`;
       }
       
       const response = await axios.get(url);
