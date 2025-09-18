@@ -847,9 +847,14 @@ const CompanionDashboard = () => {
                         <p className="text-gray-600 mb-2">
                           {booking.message || "A customer would like to book a session with you."}
                         </p>
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-gray-500 mb-2">
                           Received: {new Date(booking.created_at).toLocaleDateString()}
                         </div>
+                        {booking.status === 'accepted' && (
+                          <div className="text-sm text-green-600 font-medium">
+                            ✅ Session matched! You can now connect with {booking.customer_name}
+                          </div>
+                        )}
                       </div>
                       <Badge 
                         variant={
