@@ -212,7 +212,7 @@ const LandingPage = () => {
 };
 
 // Comprehensive 20-Question Onboarding
-const OnboardingWizard = () => {
+const OnboardingWizard = ({ onComplete }) => {
   const [questions, setQuestions] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
   const [answers, setAnswers] = useState({});
