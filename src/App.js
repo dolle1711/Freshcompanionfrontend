@@ -14,10 +14,15 @@ import { RadioGroup, RadioGroupItem } from './components/ui/radio-group';
 import { useToast } from './hooks/use-toast';
 import { Toaster } from './components/ui/toaster';
 import { Avatar, AvatarFallback, AvatarImage } from './components/ui/avatar';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './components/ui/dialog';
+import { Textarea } from './components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
+import { Slider } from './components/ui/slider';
+import { Checkbox } from './components/ui/checkbox';
+import { Progress } from './components/ui/progress';
 
 // Icons
-import { Heart, Users, Star, MessageCircle, Activity, Shield, ArrowRight, ArrowLeft, LogOut, CheckCircle, MapPin, Clock, User } from 'lucide-react';
+import { Heart, Users, Star, MessageCircle, Activity, Shield, ArrowRight, ArrowLeft, LogOut, CheckCircle, MapPin, Clock, User, Calendar, Send } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -64,14 +69,14 @@ const useAuth = () => {
   return context;
 };
 
-// Professional Landing Page Component
+// Landing Page Component
 const LandingPage = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     email: '',
     password: '',
     full_name: '',
-    user_type: 'customer'
+    role: 'customer'
   });
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -106,197 +111,149 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="max-w-md w-full">
-        <div className="text-center mb-8 fade-in">
-          <div className="flex justify-center mb-6">
-            <div className="bg-gradient-to-r from-slate-700 to-slate-900 rounded-full p-4 shadow-lg">
-              <Heart className="h-10 w-10 text-white" />
+        <div className="text-center mb-8">
+          <div className="flex justify-center mb-4">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full p-3">
+              <Heart className="h-8 w-8 text-white" />
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-slate-900 mb-3">CompanionMatch</h1>
-          <p className="text-slate-600 text-lg">Find your perfect companion for meaningful connections</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">CompanionMatch</h1>
+          <p className="text-gray-600">Find meaningful connections with verified companions</p>
         </div>
 
-        <Card className="card-hover bg-white/90 backdrop-blur-sm shadow-xl border-0">
+        <Card className="shadow-xl">
           <CardHeader>
             <Tabs value={isLogin ? "login" : "register"} className="w-full">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="login" onClick={() => setIsLogin(true)}>Sign In</TabsTrigger>
-                <TabsTrigger value="register" onClick={() => setIsLogin(false)}>Join Now</TabsTrigger>
+                <TabsTrigger value="login" onClick={() => setIsLogin(true)}>Login</TabsTrigger>
+                <TabsTrigger value="register" onClick={() => setIsLogin(false)}>Sign Up</TabsTrigger>
               </TabsList>
             </Tabs>
           </CardHeader>
           
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {!isLogin && (
                 <div className="space-y-2">
-                  <Label htmlFor="full_name" className="text-slate-700 font-medium">Full Name</Label>
+                  <Label htmlFor="full_name">Full Name</Label>
                   <Input
                     id="full_name"
                     type="text"
                     value={formData.full_name}
                     onChange={(e) => setFormData({...formData, full_name: e.target.value})}
-                    className="border-slate-200 focus:border-slate-400"
-                    placeholder="Enter your full name"
                     required
                   />
                 </div>
               )}
               
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-slate-700 font-medium">Email Address</Label>
+                <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="border-slate-200 focus:border-slate-400"
-                  placeholder="Enter your email"
                   required
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-slate-700 font-medium">Password</Label>
+                <Label htmlFor="password">Password</Label>
                 <Input
                   id="password"
                   type="password"
                   value={formData.password}
                   onChange={(e) => setFormData({...formData, password: e.target.value})}
-                  className="border-slate-200 focus:border-slate-400"
-                  placeholder="Enter your password"
                   required
                 />
               </div>
               
               {!isLogin && (
-                <div className="space-y-4">
-                  <Label className="text-slate-700 font-medium">I want to...</Label>
+                <div className="space-y-3">
+                  <Label>I want to...</Label>
                   <RadioGroup 
-                    value={formData.user_type} 
-                    onValueChange={(value) => setFormData({...formData, user_type: value})}
-                    className="space-y-3"
+                    value={formData.role} 
+                    onValueChange={(value) => setFormData({...formData, role: value})}
                   >
-                    <div className="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50">
+                    <div className="flex items-center space-x-2">
                       <RadioGroupItem value="customer" id="customer" />
-                      <Label htmlFor="customer" className="font-medium">Find a companion</Label>
+                      <Label htmlFor="customer">Find a companion</Label>
                     </div>
-                    <div className="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50">
+                    <div className="flex items-center space-x-2">
                       <RadioGroupItem value="companion" id="companion" />
-                      <Label htmlFor="companion" className="font-medium">Become a companion</Label>
+                      <Label htmlFor="companion">Become a companion</Label>
                     </div>
                   </RadioGroup>
                 </div>
               )}
               
-              <Button 
-                type="submit" 
-                className="w-full btn-primary text-white py-6 text-lg font-semibold" 
-                disabled={loading}
-              >
+              <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? "Please wait..." : (isLogin ? "Sign In" : "Create Account")}
               </Button>
             </form>
           </CardContent>
         </Card>
-        
-        <div className="text-center mt-6 text-slate-500 text-sm">
-          <p>By continuing, you agree to our Terms of Service and Privacy Policy</p>
-        </div>
       </div>
     </div>
   );
 };
 
-// Sophisticated Onboarding Component (Based on your SliderDemo)
-const OnboardingFlow = () => {
-  const [primaryScene, setPrimaryScene] = useState(null);
-  const [secondaryScene, setSecondaryScene] = useState(null);
-  const [splitValue, setSplitValue] = useState(70);
-  const [selectedTags, setSelectedTags] = useState({});
-  const [showSecondary, setShowSecondary] = useState(false);
-  const [finalResult, setFinalResult] = useState('');
+// Comprehensive 20-Question Onboarding
+const OnboardingWizard = () => {
+  const [questions, setQuestions] = useState([]);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [answers, setAnswers] = useState({});
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
   const { toast } = useToast();
-
-  const scenes = {
-    movies: { name: 'Movie night', subtitle: '(Comedy, Indie, Anime, Classics)', tags: ['Indie', 'Anime', 'Comedy', 'Classics', 'Thriller'] },
-    music: { name: 'Music session', subtitle: '(Live, Indie, Rap, Lo-fi)', tags: ['Indie', 'Lo-fi', 'Rap', 'Live', 'Old-school'] },
-    games: { name: 'Game night', subtitle: '(Co-op, Competitive, Story)', tags: ['Co-op', 'Competitive', 'Story', 'Casual'] },
-    books: { name: 'Books / Podcasts', subtitle: '(Fiction, Non-fiction, Growth)', tags: ['Fiction', 'Non-fiction', 'Growth', 'Lifestyle'] },
-    street: { name: 'Street-food / Coffee', subtitle: '(Food stalls, Casual)', tags: ['Food stalls', 'Coffee', 'Casual', 'Local eats'] },
-    explore: { name: 'Explore local spots', subtitle: '(Markets, Hidden gems)', tags: ['Hidden gems', 'Markets', 'Short trips', 'Photo walks'] }
-  };
-
-  const handleSceneSelect = (sceneId) => {
-    if (!primaryScene) {
-      setPrimaryScene(sceneId);
-    } else if (sceneId !== primaryScene && !secondaryScene) {
-      setSecondaryScene(sceneId);
-      setShowSecondary(true);
+  
+  const questionsPerPage = 4;
+  const totalPages = Math.ceil(questions.length / questionsPerPage);
+  const currentQuestions = questions.slice(currentPage * questionsPerPage, (currentPage + 1) * questionsPerPage);
+  
+  useEffect(() => {
+    fetchQuestions();
+  }, []);
+  
+  const fetchQuestions = async () => {
+    try {
+      const response = await axios.get(`${API}/onboarding/questions`);
+      setQuestions(response.data);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to load questions",
+        variant: "destructive",
+      });
     }
   };
-
-  const handleTagToggle = (sceneId, tag) => {
-    setSelectedTags(prev => {
-      const sceneTags = prev[sceneId] || [];
-      if (sceneTags.includes(tag)) {
-        return { ...prev, [sceneId]: sceneTags.filter(t => t !== tag) };
-      } else if (sceneTags.length < 2) {
-        return { ...prev, [sceneId]: [...sceneTags, tag] };
-      }
-      return prev;
-    });
+  
+  const handleAnswer = (questionId, answer) => {
+    setAnswers(prev => ({
+      ...prev,
+      [questionId]: answer
+    }));
   };
-
-  const generateResult = () => {
-    if (!primaryScene) return;
-    
-    const pTags = selectedTags[primaryScene] || [];
-    const pScene = scenes[primaryScene].name.toLowerCase();
-    
-    if (secondaryScene) {
-      const sTags = selectedTags[secondaryScene] || [];
-      const sScene = scenes[secondaryScene].name.toLowerCase();
-      const result = `I'm mostly into ${pTags.length ? pTags.join(' & ') + ' ' : ''}${pScene} (${splitValue}%), and sometimes ${sTags.length ? sTags.join(' & ') + ' ' : ''}${sScene} (${100-splitValue}%). Expect easy, real conversations.`;
-      setFinalResult(result);
-    } else {
-      const result = `I'm into ${pTags.length ? pTags.join(' & ') + ' ' : ''}${pScene}. Expect easy, real conversations and relaxed company.`;
-      setFinalResult(result);
-    }
-  };
-
+  
   const handleSubmit = async () => {
-    if (!finalResult) {
-      generateResult();
-      return;
-    }
-    
     setLoading(true);
     
     try {
-      const profileData = {
-        companion_id: user.id,
-        vibe_description: finalResult,
-        session_vibe: finalResult,
-        activities: [
-          ...(selectedTags[primaryScene] || []),
-          ...(selectedTags[secondaryScene] || [])
-        ],
-        primary_scene: primaryScene,
-        secondary_scene: secondaryScene,
-        split_percentage: splitValue,
-        personality_tags: Object.values(selectedTags).flat()
-      };
+      const answerArray = Object.entries(answers).map(([questionId, answer]) => ({
+        question_id: questionId,
+        answer: answer
+      }));
       
-      await axios.post(`${API}/onboarding/submit`, profileData);
+      await axios.post(`${API}/companions/onboard`, {
+        user_id: user.id,
+        answers: answerArray
+      });
       
       toast({
-        title: "🎉 Profile Created Successfully!",
-        description: "Your companion profile has been generated. Welcome to CompanionMatch!",
+        title: "Success!",
+        description: "Your companion profile has been created successfully.",
       });
       
       setTimeout(() => {
@@ -306,7 +263,192 @@ const OnboardingFlow = () => {
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to create profile. Please try again.",
+        description: "Failed to complete onboarding",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const renderQuestion = (question) => {
+    const currentAnswer = answers[question.id];
+    
+    switch (question.question_type) {
+      case 'slider':
+        return (
+          <div className="space-y-4">
+            <div className="flex justify-between text-sm text-gray-500">
+              <span>{question.min_value}</span>
+              <span>{question.max_value}</span>
+            </div>
+            <Slider
+              value={[currentAnswer || 5]}
+              onValueChange={([value]) => handleAnswer(question.id, value)}
+              max={question.max_value}
+              min={question.min_value}
+              step={1}
+              className="w-full"
+            />
+            <div className="text-center font-medium">
+              Current: {currentAnswer || 5}
+            </div>
+          </div>
+        );
+        
+      case 'multiple_choice':
+        return (
+          <RadioGroup
+            value={currentAnswer || ''}
+            onValueChange={(value) => handleAnswer(question.id, value)}
+          >
+            {question.options?.map((option) => (
+              <div key={option.value} className="flex items-center space-x-2">
+                <RadioGroupItem value={option.value} id={`${question.id}-${option.value}`} />
+                <Label htmlFor={`${question.id}-${option.value}`} className="flex-1">
+                  {option.label}
+                </Label>
+              </div>
+            ))}
+          </RadioGroup>
+        );
+        
+      case 'tags':
+        const selectedTags = Array.isArray(currentAnswer) ? currentAnswer : [];
+        return (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              {question.options?.map((option) => (
+                <div key={option.value} className="flex items-center space-x-2">
+                  <Checkbox
+                    id={`${question.id}-${option.value}`}
+                    checked={selectedTags.includes(option.value)}
+                    onCheckedChange={(checked) => {
+                      const newTags = checked
+                        ? [...selectedTags, option.value]
+                        : selectedTags.filter(tag => tag !== option.value);
+                      handleAnswer(question.id, newTags);
+                    }}
+                  />
+                  <Label htmlFor={`${question.id}-${option.value}`} className="text-sm">
+                    {option.label}
+                  </Label>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+        
+      default:
+        return null;
+    }
+  };
+  
+  const progress = ((currentPage + 1) / totalPages) * 100;
+  
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 p-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Your Companion Profile</h1>
+          <p className="text-gray-600">Help us understand your personality to create perfect matches</p>
+        </div>
+        
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-center mb-4">
+              <CardTitle>Step {currentPage + 1} of {totalPages}</CardTitle>
+              <span className="text-sm text-gray-500">{Math.round(progress)}% complete</span>
+            </div>
+            <Progress value={progress} className="w-full" />
+          </CardHeader>
+          
+          <CardContent className="space-y-6">
+            {currentQuestions.map((question, index) => (
+              <div key={question.id} className="space-y-4">
+                <div className="border-l-4 border-blue-500 pl-4">
+                  <Label className="text-base font-semibold text-gray-900">
+                    {question.question_text}
+                  </Label>
+                  {question.required && (
+                    <span className="text-red-500 ml-1">*</span>
+                  )}
+                </div>
+                {renderQuestion(question)}
+                {index < currentQuestions.length - 1 && <hr className="my-6" />}
+              </div>
+            ))}
+            
+            <div className="flex justify-between pt-6">
+              <Button
+                variant="outline"
+                onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))}
+                disabled={currentPage === 0}
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Previous
+              </Button>
+              
+              {currentPage === totalPages - 1 ? (
+                <Button onClick={handleSubmit} disabled={loading}>
+                  {loading ? "Creating Profile..." : "Complete Profile"}
+                  <CheckCircle className="h-4 w-4 ml-2" />
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => setCurrentPage(prev => Math.min(totalPages - 1, prev + 1))}
+                >
+                  Next
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+// Booking Modal Component
+const BookingModal = ({ isOpen, onClose, companion }) => {
+  const [bookingData, setBookingData] = useState({
+    start_time: '',
+    duration: 60,
+    activity: '',
+    note: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const { user } = useAuth();
+  const { toast } = useToast();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const booking = {
+        companion_id: companion.user_id,
+        start_time: new Date(bookingData.start_time).toISOString(),
+        duration: parseInt(bookingData.duration),
+        activity: bookingData.activity,
+        note: bookingData.note
+      };
+
+      await axios.post(`${API}/bookings`, booking);
+
+      toast({
+        title: "Booking Requested!",
+        description: "Your booking request has been sent to the companion.",
+      });
+
+      onClose();
+      setBookingData({ start_time: '', duration: 60, activity: '', note: '' });
+      
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to create booking request",
         variant: "destructive",
       });
     } finally {
@@ -314,584 +456,191 @@ const OnboardingFlow = () => {
     }
   };
 
-  const reset = () => {
-    setPrimaryScene(null);
-    setSecondaryScene(null);
-    setShowSecondary(false);
-    setSelectedTags({});
-    setFinalResult('');
-    setSplitValue(70);
-  };
+  if (!isOpen || !companion) return null;
+
+  // Get tomorrow's date as minimum
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const minDateTime = tomorrow.toISOString().slice(0, 16);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 p-6">
-      <div className="w-full max-w-4xl mx-auto bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 fade-in">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Book Session with {companion.name}</DialogTitle>
+          <DialogDescription>
+            Schedule a session with your chosen companion
+          </DialogDescription>
+        </DialogHeader>
         
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">
-            How would you spend a free evening?
-          </h1>
-          <p className="text-slate-300 mb-4">
-            Pick a primary scene (required). Optionally add a second scene and adjust the split. Add up to 2 micro-tags per scene.
-          </p>
-          <div className="flex justify-between items-center">
-            <div className="text-slate-400 text-sm">
-              {!primaryScene ? 'Primary scene' : secondaryScene ? 'Both scenes selected' : 'Primary selected'}
-            </div>
-            {primaryScene && !secondaryScene && (
-              <button 
-                onClick={() => setShowSecondary(true)}
-                className="px-4 py-2 bg-white/10 text-slate-300 rounded-lg text-sm hover:bg-white/20 transition-colors"
-              >
-                + Add 2nd scene
-              </button>
-            )}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="start_time">Date & Time</Label>
+            <Input
+              id="start_time"
+              type="datetime-local"
+              min={minDateTime}
+              value={bookingData.start_time}
+              onChange={(e) => setBookingData({...bookingData, start_time: e.target.value})}
+              required
+            />
           </div>
-        </div>
-
-        {/* Scene Selection Grid */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
-          {Object.entries(scenes).map(([id, scene]) => (
-            <div
-              key={id}
-              onClick={() => handleSceneSelect(id)}
-              className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 ${
-                primaryScene === id 
-                  ? 'bg-blue-500/20 border-blue-400 transform -translate-y-1 shadow-lg shadow-blue-500/20' 
-                  : secondaryScene === id
-                  ? 'bg-green-500/20 border-green-400 transform -translate-y-1 shadow-lg shadow-green-500/20'
-                  : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20'
-              }`}
+          
+          <div className="space-y-2">
+            <Label htmlFor="duration">Duration</Label>
+            <Select 
+              value={bookingData.duration.toString()} 
+              onValueChange={(value) => setBookingData({...bookingData, duration: parseInt(value)})}
             >
-              <h3 className="text-white font-semibold mb-1">{scene.name}</h3>
-              <p className="text-slate-400 text-sm mb-3">{scene.subtitle}</p>
-              
-              {/* Tags for selected scenes */}
-              {(primaryScene === id || secondaryScene === id) && (
-                <div className="flex flex-wrap gap-2">
-                  {scene.tags.map(tag => (
-                    <button
-                      key={tag}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleTagToggle(id, tag);
-                      }}
-                      className={`px-3 py-1 rounded-full text-xs transition-all ${
-                        selectedTags[id]?.includes(tag)
-                          ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold'
-                          : 'bg-white/10 text-slate-300 hover:bg-white/20'
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Split Slider */}
-        {showSecondary && secondaryScene && (
-          <div className="mb-8">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="text-slate-300 text-sm min-w-[100px]">Split time</div>
-              <div className="flex-1 relative">
-                <div className="relative h-12 bg-white/5 rounded-xl overflow-hidden border border-white/10">
-                  <div 
-                    className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-500 to-blue-400 transition-all duration-300 ease-out flex items-center justify-center"
-                    style={{ width: `${splitValue}%` }}
-                  >
-                    <span className="text-white font-semibold text-sm">
-                      {scenes[primaryScene].name} {splitValue}%
-                    </span>
-                  </div>
-                  <div 
-                    className="absolute top-0 right-0 h-full bg-gradient-to-r from-green-500 to-green-400 transition-all duration-300 ease-out flex items-center justify-center"
-                    style={{ width: `${100 - splitValue}%` }}
-                  >
-                    <span className="text-white font-semibold text-sm">
-                      {scenes[secondaryScene].name} {100 - splitValue}%
-                    </span>
-                  </div>
-                  <div 
-                    className="absolute top-1 bottom-1 w-1 bg-white/80 rounded-full transition-all duration-200 ease-out shadow-lg"
-                    style={{ 
-                      left: `${splitValue}%`, 
-                      transform: 'translateX(-50%)',
-                      boxShadow: '0 0 10px rgba(255,255,255,0.3)'
-                    }}
-                  />
-                </div>
-                <input
-                  type="range"
-                  min="10"
-                  max="90"
-                  step="5"
-                  value={splitValue}
-                  onChange={(e) => setSplitValue(parseInt(e.target.value))}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                />
-              </div>
-            </div>
+              <SelectTrigger>
+                <SelectValue placeholder="Select duration" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="30">30 minutes</SelectItem>
+                <SelectItem value="60">1 hour</SelectItem>
+                <SelectItem value="90">1.5 hours</SelectItem>
+                <SelectItem value="120">2 hours</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-        )}
-
-        {/* Live Preview and Generate */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-white font-semibold mb-4">Live Preview</h3>
-            <div className="bg-white/5 rounded-xl p-4 border border-white/10 min-h-[100px] flex items-center">
-              <p className="text-slate-300">
-                {!primaryScene 
-                  ? "You'll appear as: — choose a scene to see preview."
-                  : !secondaryScene
-                  ? `You'll appear as: into ${scenes[primaryScene].name.toLowerCase()}${selectedTags[primaryScene]?.length ? ' (' + selectedTags[primaryScene].join(' & ') + ')' : ''}`
-                  : `You'll appear as: Mostly ${scenes[primaryScene].name.toLowerCase()}${selectedTags[primaryScene]?.length ? ' (' + selectedTags[primaryScene].join(' & ') + ')' : ''} (about ${splitValue}%) and sometimes ${scenes[secondaryScene].name.toLowerCase()}${selectedTags[secondaryScene]?.length ? ' (' + selectedTags[secondaryScene].join(' & ') + ')' : ''} (${100-splitValue}%).`
-                }
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Final Result</h3>
-            <button
-              onClick={generateResult}
-              disabled={!primaryScene}
-              className="w-full mb-4 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:from-blue-600 hover:to-purple-600 transition-all"
+          
+          <div className="space-y-2">
+            <Label htmlFor="activity">Activity</Label>
+            <Select 
+              value={bookingData.activity} 
+              onValueChange={(value) => setBookingData({...bookingData, activity: value})}
             >
-              Generate final line
-            </button>
-            {finalResult && (
-              <div className="bg-white/5 rounded-xl p-4 border border-white/10 mb-4">
-                <p className="text-green-400 font-medium">{finalResult}</p>
-              </div>
-            )}
-            
-            <div className="flex gap-3">
-              <Button
-                onClick={handleSubmit}
-                disabled={!finalResult || loading}
-                className="flex-1 btn-primary text-white py-6 text-lg font-semibold"
-              >
-                {loading ? "Creating Profile..." : "Complete Profile"}
-                <CheckCircle className="h-5 w-5 ml-2" />
-              </Button>
-              <Button
-                onClick={reset}
-                variant="outline"
-                className="px-6 py-6 bg-white/10 text-slate-300 border-white/20 hover:bg-white/20"
-              >
-                Reset
-              </Button>
-            </div>
+              <SelectTrigger>
+                <SelectValue placeholder="Select activity" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="coffee">Coffee chat</SelectItem>
+                <SelectItem value="walk">Walk & talk</SelectItem>
+                <SelectItem value="movie">Movie together</SelectItem>
+                <SelectItem value="food">Food exploration</SelectItem>
+                <SelectItem value="games">Games & activities</SelectItem>
+                <SelectItem value="conversation">Deep conversation</SelectItem>
+                <SelectItem value="creative">Creative activities</SelectItem>
+                <SelectItem value="other">Other (specify in note)</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-        </div>
-
-        <div className="text-center mt-8 text-slate-400 text-sm">
-          <p>This creates your unique companion personality that customers will see.</p>
-        </div>
-      </div>
-    </div>
+          
+          <div className="space-y-2">
+            <Label htmlFor="note">Note (Optional)</Label>
+            <Textarea
+              id="note"
+              placeholder="Any specific requests or what you'd like to do..."
+              value={bookingData.note}
+              onChange={(e) => setBookingData({...bookingData, note: e.target.value})}
+              rows={3}
+            />
+          </div>
+          
+          <div className="flex space-x-2 pt-4">
+            <Button type="button" variant="outline" onClick={onClose} className="flex-1">
+              Cancel
+            </Button>
+            <Button type="submit" disabled={loading} className="flex-1">
+              {loading ? "Booking..." : `Book Session`}
+              <Send className="h-4 w-4 ml-2" />
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
 
-// Professional Companion Feed (Based on your CompanionFeed)
-const CompanionFeed = () => {
+// Customer Dashboard Component
+const CustomerDashboard = () => {
   const [companions, setCompanions] = useState([]);
+  const [bookings, setBookings] = useState([]);
+  const [mood, setMood] = useState({ energy: 5, communication: 5, activity: 5 });
+  const [filterByMood, setFilterByMood] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [selectedCompanion, setSelectedCompanion] = useState(null);
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-  const [selectedDuration, setSelectedDuration] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [myRequests, setMyRequests] = useState([]);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('discover');
   const { user, logout } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
     fetchCompanions();
-    fetchMyRequests();
+    fetchBookings();
   }, []);
 
+  useEffect(() => {
+    if (filterByMood) {
+      fetchCompanions();
+    }
+  }, [mood, filterByMood]);
+
   const fetchCompanions = async () => {
+    setLoading(true);
     try {
-      const response = await axios.get(`${API}/companions/profiles`);
+      let url = `${API}/companions`;
+      if (filterByMood) {
+        const moodQuery = JSON.stringify(mood);
+        url += `?mood=${encodeURIComponent(moodQuery)}&filter=moodOnly`;
+      }
       
-      // Transform backend data to match professional format
-      const transformedCompanions = response.data.map((profile, index) => ({
-        id: profile.companion_id,
-        nickname: `Companion ${index + 1}`,
-        distance: (Math.random() * 5 + 0.5).toFixed(1),
-        agenda: profile.vibe_description || "Available for meaningful connection",
-        tags: profile.personality_tags?.slice(0, 3) || ["chat", "chill"],
-        rate: Math.floor(Math.random() * 200 + 250),
-        bio: profile.one_line_summary || "Great companion for authentic conversations",
-        avatar: `https://images.unsplash.com/photo-${1440 + Math.floor(Math.random() * 100)}?w=150&h=150&fit=crop&crop=face`,
-        city: "Mumbai",
-        verified: true,
-        available: true,
-        rating: (4.5 + Math.random() * 0.5).toFixed(1),
-        profile: profile
-      }));
-      
-      setCompanions(transformedCompanions);
+      const response = await axios.get(url);
+      setCompanions(response.data);
     } catch (error) {
-      console.error('Error fetching companions:', error);
+      toast({
+        title: "Error",
+        description: "Failed to fetch companions",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
   };
 
-  const fetchMyRequests = async () => {
+  const fetchBookings = async () => {
     try {
-      const response = await axios.get(`${API}/bookings/all`);
-      setMyRequests(response.data);
+      const response = await axios.get(`${API}/bookings`);
+      setBookings(response.data);
     } catch (error) {
-      console.error('Error fetching requests:', error);
+      console.error('Error fetching bookings:', error);
     }
   };
 
-  const handleBooking = async (companion, duration) => {
-    try {
-      await axios.post(`${API}/bookings/request`, {
-        customer_id: user.id,
-        companion_id: companion.id,
-        mood_context: {
-          energy_preference: 7,
-          communication_preference: 8,
-          activity_preference: 6
-        },
-        message: `Hi! I'd love to book a ${duration} minute session with you.`,
-        duration: duration
-      });
-      
-      toast({
-        title: "Request Sent!",
-        description: `Your ${duration} minute booking request has been sent to ${companion.nickname}.`,
-      });
-      
-      fetchMyRequests();
-      
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to send booking request",
-        variant: "destructive",
-      });
-    }
+  const handleBookCompanion = (companion) => {
+    setSelectedCompanion(companion);
+    setBookingModalOpen(true);
   };
 
-  const getTagColor = (tag) => {
-    const colors = {
-      rant: "bg-orange-100 text-orange-800",
-      silent: "bg-slate-100 text-slate-800", 
-      movie: "bg-purple-100 text-purple-800",
-      coffee: "bg-amber-100 text-amber-800",
-      startup: "bg-blue-100 text-blue-800",
-      chat: "bg-green-100 text-green-800",
-      walk: "bg-emerald-100 text-emerald-800",
-      evening: "bg-indigo-100 text-indigo-800",
-      chill: "bg-cyan-100 text-cyan-800"
-    };
-    return colors[tag.toLowerCase()] || "bg-gray-100 text-gray-800";
+  const handleBookingComplete = () => {
+    setBookingModalOpen(false);
+    setSelectedCompanion(null);
+    fetchBookings(); // Refresh bookings
   };
 
-  if (loading) {
+  if (loading && companions.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-        <div className="container mx-auto px-4 py-8">
-          <div className="text-center mb-8">
-            <div className="h-8 bg-slate-200 rounded w-64 mx-auto mb-4 shimmer"></div>
-            <div className="h-4 bg-slate-200 rounded w-48 mx-auto shimmer"></div>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="shimmer h-80"></Card>
-            ))}
-          </div>
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading companions...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
       {/* Header */}
-      <div className="bg-white/80 backdrop-blur-md border-b sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900">CompanionMatch</h1>
-              <p className="text-slate-600 text-sm">Find meaningful connections</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 text-sm text-slate-600">
-                <MapPin className="w-4 h-4" />
-                <span>Mumbai</span>
-              </div>
-              <Button variant="outline" size="sm" onClick={logout}>
-                <LogOut className="h-4 w-4 mr-2" />
-                Logout
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation Tabs */}
-      <div className="container mx-auto px-4 py-6">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 bg-white/80 backdrop-blur-sm">
-            <TabsTrigger value="discover">Discover Companions</TabsTrigger>
-            <TabsTrigger value="requests">My Requests ({myRequests.length})</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="discover">
-            {/* Hero Section */}
-            <div className="text-center mb-8 fade-in">
-              <h2 className="text-3xl font-bold text-slate-900 mb-2">
-                Find your perfect companion
-              </h2>
-              <p className="text-slate-600 max-w-2xl mx-auto">
-                Book a walk, coffee, movie or just sit with someone. One tap. Real company. No pressure.
-              </p>
-            </div>
-
-            {/* Companions Grid */}
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {companions.map((companion, index) => (
-                <Card 
-                  key={companion.id} 
-                  className={`card-hover bg-white/90 backdrop-blur-sm border-0 shadow-lg fade-in`}
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <CardHeader className="pb-4">
-                    <div className="flex items-start gap-3">
-                      <Avatar className="w-14 h-14 ring-2 ring-white shadow-md">
-                        <AvatarImage src={companion.avatar} alt={companion.nickname} />
-                        <AvatarFallback className="bg-gradient-to-br from-slate-400 to-slate-600 text-white font-semibold">
-                          {companion.nickname.charAt(0)}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-slate-900 truncate">
-                            {companion.nickname}
-                          </h3>
-                          {companion.verified && (
-                            <Badge variant="secondary" className="text-xs bg-emerald-100 text-emerald-700">
-                              ✓ Verified
-                            </Badge>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-4 text-sm text-slate-500">
-                          <div className="flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
-                            <span>{companion.distance} km</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                            <span>{companion.rating}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardHeader>
-
-                  <CardContent className="space-y-4">
-                    {/* Bio */}
-                    <p className="text-sm text-slate-600 italic">"{companion.bio}"</p>
-                    
-                    {/* Today's Vibe */}
-                    <div className="bg-slate-50 rounded-lg p-3">
-                      <div className="flex items-center gap-1 mb-2">
-                        <Clock className="w-3 h-3 text-slate-500" />
-                        <span className="text-xs font-medium text-slate-700">Today's vibe</span>
-                      </div>
-                      <p className="text-sm text-slate-800">{companion.agenda}</p>
-                    </div>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1">
-                      {companion.tags.map((tag) => (
-                        <Badge 
-                          key={tag} 
-                          variant="secondary" 
-                          className={`text-xs px-2 py-1 ${getTagColor(tag)}`}
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-
-                    {/* Rate & Status */}
-                    <div className="flex items-center justify-between pt-2">
-                      <div className="text-sm">
-                        <span className="font-semibold text-slate-900">₹{companion.rate}/hr</span>
-                      </div>
-                      {companion.available && (
-                        <Badge className="bg-green-100 text-green-800 text-xs">
-                          Available now
-                        </Badge>
-                      )}
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex gap-2 pt-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="flex-1 text-slate-700 border-slate-200 hover:bg-slate-50"
-                        onClick={() => handleBooking(companion, 30)}
-                        disabled={myRequests.some(req => req.companion_id === companion.id && req.status === 'pending')}
-                      >
-                        {myRequests.some(req => req.companion_id === companion.id && req.status === 'pending') ? 'Requested' : 'Book 30m'}
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        className="flex-1 btn-primary text-white"
-                        onClick={() => handleBooking(companion, 60)}
-                        disabled={myRequests.some(req => req.companion_id === companion.id && req.status === 'pending')}
-                      >
-                        {myRequests.some(req => req.companion_id === companion.id && req.status === 'pending') ? 'Requested' : 'Book 1h'}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Empty State */}
-            {companions.length === 0 && !loading && (
-              <div className="text-center py-12">
-                <User className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-slate-900 mb-2">No companions available</h3>
-                <p className="text-slate-600">Try checking back later for new companions.</p>
-              </div>
-            )}
-          </TabsContent>
-          
-          <TabsContent value="requests">
-            <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-lg">
-              <CardHeader>
-                <CardTitle>My Booking Requests</CardTitle>
-                <CardDescription>Track your sent booking requests and their status</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {myRequests.map((request) => (
-                    <Card key={request.id} className="border-l-4 border-l-blue-500">
-                      <CardContent className="p-4">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <h3 className="font-semibold">Request to {request.companion_name}</h3>
-                            <p className="text-sm text-slate-600 mt-1">
-                              {request.message || "Hi! I'd love to connect with you."}
-                            </p>
-                            <div className="text-xs text-slate-500 mt-2">
-                              Sent: {new Date(request.created_at).toLocaleDateString()}
-                            </div>
-                          </div>
-                          <Badge 
-                            variant={
-                              request.status === 'accepted' ? 'default' : 
-                              request.status === 'declined' ? 'destructive' : 
-                              'secondary'
-                            }
-                          >
-                            {request.status.charAt(0).toUpperCase() + request.status.slice(1)}
-                          </Badge>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                  
-                  {myRequests.length === 0 && (
-                    <div className="text-center py-8">
-                      <MessageCircle className="h-12 w-12 text-slate-400 mx-auto mb-4" />
-                      <h3 className="text-lg font-medium text-slate-900 mb-2">No requests sent yet</h3>
-                      <p className="text-slate-500">Go to the discover tab to find and request companions.</p>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </div>
-    </div>
-  );
-};
-
-// Professional Companion Dashboard
-const CompanionDashboard = () => {
-  const [bookings, setBookings] = useState([]);
-  const [allBookings, setAllBookings] = useState([]);
-  const [activeTab, setActiveTab] = useState('pending');
-  const [loading, setLoading] = useState(false);
-  const { user, logout } = useAuth();
-  const { toast } = useToast();
-  
-  useEffect(() => {
-    fetchBookings();
-    fetchAllBookings();
-  }, []);
-  
-  const fetchBookings = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.get(`${API}/bookings/pending`);
-      setBookings(response.data);
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to fetch bookings",
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-  
-  const fetchAllBookings = async () => {
-    try {
-      const response = await axios.get(`${API}/bookings/all`);
-      setAllBookings(response.data);
-    } catch (error) {
-      console.error('Error fetching all bookings:', error);
-    }
-  };
-
-  const respondToBooking = async (bookingId, response) => {
-    try {
-      await axios.put(`${API}/bookings/${bookingId}/respond?response=${response}`);
-      toast({
-        title: "Success!",
-        description: `Booking ${response} successfully.`,
-      });
-      fetchBookings();
-      fetchAllBookings();
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to respond to booking",
-        variant: "destructive",
-      });
-    }
-  };
-  
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50">
-      <nav className="bg-white/80 backdrop-blur-md border-b">
+      <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <Heart className="h-8 w-8 text-rose-500 mr-3" />
-              <h1 className="text-xl font-bold">Companion Dashboard</h1>
+              <Heart className="h-8 w-8 text-green-500 mr-3" />
+              <h1 className="text-xl font-bold">CompanionMatch</h1>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-slate-600">Welcome, {user?.full_name}</span>
+              <span className="text-sm text-gray-600">Welcome, {user?.full_name}</span>
               <Button variant="outline" size="sm" onClick={logout}>
                 <LogOut className="h-4 w-4 mr-2" />
                 Logout
@@ -900,43 +649,428 @@ const CompanionDashboard = () => {
           </div>
         </div>
       </nav>
-      
-      <div className="max-w-4xl mx-auto p-6">
+
+      <div className="max-w-7xl mx-auto p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 bg-white/80 backdrop-blur-sm">
-            <TabsTrigger value="pending">Pending Requests ({bookings.length})</TabsTrigger>
-            <TabsTrigger value="all">All Requests ({allBookings.length})</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="discover">Discover Companions</TabsTrigger>
+            <TabsTrigger value="bookings">My Bookings ({bookings.length})</TabsTrigger>
           </TabsList>
-          
-          <TabsContent value="pending">
+
+          <TabsContent value="discover">
+            {/* Mood Filter */}
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Activity className="h-5 w-5 mr-2" />
+                  Mood Filter
+                </CardTitle>
+                <CardDescription>
+                  Adjust your current mood to find compatible companions
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="space-y-2">
+                    <Label>Energy Level: {mood.energy}</Label>
+                    <Slider
+                      value={[mood.energy]}
+                      onValueChange={([value]) => setMood(prev => ({...prev, energy: value}))}
+                      max={10}
+                      min={1}
+                      step={1}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Communication: {mood.communication}</Label>
+                    <Slider
+                      value={[mood.communication]}
+                      onValueChange={([value]) => setMood(prev => ({...prev, communication: value}))}
+                      max={10}
+                      min={1}
+                      step={1}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Activity Level: {mood.activity}</Label>
+                    <Slider
+                      value={[mood.activity]}
+                      onValueChange={([value]) => setMood(prev => ({...prev, activity: value}))}
+                      max={10}
+                      min={1}
+                      step={1}
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="filter-mood"
+                    checked={filterByMood}
+                    onCheckedChange={setFilterByMood}
+                  />
+                  <Label htmlFor="filter-mood">Only show compatible companions (55%+ match)</Label>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Companions Grid */}
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {companions.map((companion) => (
+                <Card key={companion.id} className="hover:shadow-lg transition-shadow">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-start gap-3">
+                      <Avatar className="w-12 h-12">
+                        <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${companion.name}`} />
+                        <AvatarFallback>{companion.name?.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <h3 className="font-semibold text-gray-900 truncate">
+                            {companion.name}
+                          </h3>
+                          {companion.verified && (
+                            <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">
+                              ✓ Verified
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-gray-500">
+                          <Clock className="w-3 h-3" />
+                          <span>{companion.availability}</span>
+                          {companion.compatibility_score && (
+                            <>
+                              <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                              <span>{Math.round(companion.compatibility_score * 100)}% match</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </CardHeader>
+
+                  <CardContent className="space-y-4">
+                    {/* Bio */}
+                    <p className="text-sm text-gray-600">{companion.bio_short}</p>
+                    
+                    {/* Today's Vibe */}
+                    <div className="bg-blue-50 rounded-lg p-3">
+                      <div className="flex items-center gap-1 mb-1">
+                        <MessageCircle className="w-3 h-3 text-blue-500" />
+                        <span className="text-xs font-medium text-blue-700">Today's vibe</span>
+                      </div>
+                      <p className="text-sm text-blue-800">{companion.vibe}</p>
+                    </div>
+
+                    {/* Micro Tags */}
+                    <div className="flex flex-wrap gap-1">
+                      {companion.micro_tags?.slice(0, 4).map((tag) => (
+                        <Badge key={tag} variant="outline" className="text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+
+                    {/* Price & Booking */}
+                    <div className="flex items-center justify-between pt-2">
+                      <div className="text-sm">
+                        <span className="font-semibold text-gray-900">₹{companion.price_per_hour}/hr</span>
+                      </div>
+                      <Button 
+                        size="sm" 
+                        onClick={() => handleBookCompanion(companion)}
+                        className="bg-blue-600 hover:bg-blue-700"
+                      >
+                        Book Session
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {companions.length === 0 && !loading && (
+              <Card>
+                <CardContent className="text-center py-12">
+                  <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">No companions found</h3>
+                  <p className="text-gray-500">
+                    {filterByMood 
+                      ? "Try adjusting your mood preferences or disable the compatibility filter."
+                      : "No companions available at the moment."
+                    }
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          <TabsContent value="bookings">
             <div className="space-y-4">
               {bookings.map((booking) => (
-                <Card key={booking.id} className="bg-white/90 backdrop-blur-sm border-0 shadow-lg">
+                <Card key={booking.id}>
+                  <CardContent className="p-6">
+                    <div className="flex justify-between items-start">
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-gray-900 mb-2">
+                          Session with {booking.companion_name}
+                        </h3>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4" />
+                            <span>{new Date(booking.start_time).toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="w-4 h-4" />
+                            <span>{booking.duration} minutes • {booking.activity}</span>
+                          </div>
+                          {booking.note && (
+                            <div className="flex items-start gap-2">
+                              <MessageCircle className="w-4 h-4 mt-0.5" />
+                              <span>{booking.note}</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="ml-4">
+                        <Badge 
+                          variant={
+                            booking.status === 'accepted' ? 'default' : 
+                            booking.status === 'rejected' ? 'destructive' : 
+                            'secondary'
+                          }
+                        >
+                          {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                        </Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+
+              {bookings.length === 0 && (
+                <Card>
+                  <CardContent className="text-center py-12">
+                    <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No bookings yet</h3>
+                    <p className="text-gray-500">Your booking requests will appear here.</p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
+
+      {/* Booking Modal */}
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => {
+          setBookingModalOpen(false);
+          handleBookingComplete();
+        }}
+        companion={selectedCompanion}
+      />
+    </div>
+  );
+};
+
+// Companion Dashboard Component
+const CompanionDashboard = () => {
+  const [pendingBookings, setPendingBookings] = useState([]);
+  const [allBookings, setAllBookings] = useState([]);
+  const [profile, setProfile] = useState(null);
+  const [vibeUpdate, setVibeUpdate] = useState({ vibe: '', availability: '' });
+  const [loading, setLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState('pending');
+  const { user, logout } = useAuth();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    fetchBookings();
+    fetchProfile();
+  }, []);
+
+  const fetchBookings = async () => {
+    try {
+      const [pendingRes, allRes] = await Promise.all([
+        axios.get(`${API}/bookings?status=requested`),
+        axios.get(`${API}/bookings`)
+      ]);
+      
+      setPendingBookings(pendingRes.data);
+      setAllBookings(allRes.data);
+    } catch (error) {
+      console.error('Error fetching bookings:', error);
+    }
+  };
+
+  const fetchProfile = async () => {
+    try {
+      // This would ideally be a dedicated endpoint to get companion profile
+      const response = await axios.get(`${API}/companions`);
+      const myProfile = response.data.find(comp => comp.user_id === user.id);
+      if (myProfile) {
+        setProfile(myProfile);
+        setVibeUpdate({
+          vibe: myProfile.vibe,
+          availability: myProfile.availability
+        });
+      }
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+    }
+  };
+
+  const handleBookingResponse = async (bookingId, status) => {
+    try {
+      await axios.patch(`${API}/bookings/${bookingId}?status=${status}`);
+      
+      toast({
+        title: "Success!",
+        description: `Booking ${status} successfully.`,
+      });
+      
+      fetchBookings();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update booking",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleVibeUpdate = async () => {
+    setLoading(true);
+    try {
+      await axios.patch(`${API}/companions/vibe`, vibeUpdate);
+      
+      toast({
+        title: "Success!",
+        description: "Your vibe has been updated.",
+      });
+      
+      fetchProfile();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update vibe",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50">
+      {/* Header */}
+      <nav className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <Heart className="h-8 w-8 text-purple-500 mr-3" />
+              <h1 className="text-xl font-bold">Companion Dashboard</h1>
+            </div>
+            <div className="flex items-center space-x-4">
+              <span className="text-sm text-gray-600">Welcome, {user?.full_name}</span>
+              <Button variant="outline" size="sm" onClick={logout}>
+                <LogOut className="h-4 w-4 mr-2" />
+                Logout
+              </Button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div className="max-w-4xl mx-auto p-6">
+        {/* Vibe Update Section */}
+        {profile && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Update Your Vibe</CardTitle>
+              <CardDescription>Let customers know your current mood and availability</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="vibe">Today's Vibe</Label>
+                <Textarea
+                  id="vibe"
+                  value={vibeUpdate.vibe}
+                  onChange={(e) => setVibeUpdate({...vibeUpdate, vibe: e.target.value})}
+                  placeholder="Share what you're in the mood for today..."
+                  rows={2}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="availability">Availability Status</Label>
+                <Select 
+                  value={vibeUpdate.availability} 
+                  onValueChange={(value) => setVibeUpdate({...vibeUpdate, availability: value})}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Available now">Available now</SelectItem>
+                    <SelectItem value="Available later today">Available later today</SelectItem>
+                    <SelectItem value="Available tomorrow">Available tomorrow</SelectItem>
+                    <SelectItem value="Busy this week">Busy this week</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button onClick={handleVibeUpdate} disabled={loading}>
+                {loading ? "Updating..." : "Update Vibe"}
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="pending">Pending Requests ({pendingBookings.length})</TabsTrigger>
+            <TabsTrigger value="all">All Bookings ({allBookings.length})</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="pending">
+            <div className="space-y-4">
+              {pendingBookings.map((booking) => (
+                <Card key={booking.id}>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">Request from Customer</h3>
-                        <p className="text-slate-600 mb-2">
-                          {booking.message || "A customer would like to book a session with you."}
-                        </p>
-                        <div className="text-sm text-slate-500">
-                          Customer Preferences: Energy {booking.mood_context?.energy_preference || 5}/10, 
-                          Communication {booking.mood_context?.communication_preference || 5}/10, 
-                          Activity {booking.mood_context?.activity_preference || 5}/10
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-gray-900 mb-2">
+                          Request from {booking.customer_name}
+                        </h3>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4" />
+                            <span>{new Date(booking.start_time).toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="w-4 h-4" />
+                            <span>{booking.duration} minutes • {booking.activity}</span>
+                          </div>
+                          {booking.note && (
+                            <div className="flex items-start gap-2">
+                              <MessageCircle className="w-4 h-4 mt-0.5" />
+                              <span>"{booking.note}"</span>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
                     
                     <div className="flex space-x-3">
                       <Button
-                        onClick={() => respondToBooking(booking.id, 'accepted')}
-                        className="bg-green-600 hover:bg-green-700 text-white"
+                        onClick={() => handleBookingResponse(booking.id, 'accepted')}
+                        className="bg-green-600 hover:bg-green-700"
                       >
-                        Accept Request
+                        Accept
                       </Button>
                       <Button
                         variant="outline"
-                        onClick={() => respondToBooking(booking.id, 'declined')}
+                        onClick={() => handleBookingResponse(booking.id, 'rejected')}
                       >
                         Decline
                       </Button>
@@ -944,65 +1078,74 @@ const CompanionDashboard = () => {
                   </CardContent>
                 </Card>
               ))}
-              
-              {bookings.length === 0 && !loading && (
-                <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-lg">
+
+              {pendingBookings.length === 0 && (
+                <Card>
                   <CardContent className="text-center py-12">
-                    <MessageCircle className="h-12 w-12 text-slate-400 mx-auto mb-4" />
-                    <h3 className="text-lg font-medium text-slate-900 mb-2">No pending requests</h3>
-                    <p className="text-slate-500">New booking requests will appear here.</p>
+                    <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No pending requests</h3>
+                    <p className="text-gray-500">New booking requests will appear here.</p>
                   </CardContent>
                 </Card>
               )}
             </div>
           </TabsContent>
-          
+
           <TabsContent value="all">
             <div className="space-y-4">
               {allBookings.map((booking) => (
-                <Card key={booking.id} className={`border-l-4 bg-white/90 backdrop-blur-sm border-0 shadow-lg ${
+                <Card key={booking.id} className={`border-l-4 ${
                   booking.status === 'accepted' ? 'border-l-green-500' :
-                  booking.status === 'declined' ? 'border-l-red-500' :
+                  booking.status === 'rejected' ? 'border-l-red-500' :
                   'border-l-yellow-500'
                 }`}>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">
-                          Request from {booking.customer_name || 'Customer'}
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-gray-900 mb-2">
+                          Session with {booking.customer_name}
                         </h3>
-                        <p className="text-slate-600 mb-2">
-                          {booking.message || "A customer would like to book a session with you."}
-                        </p>
-                        <div className="text-sm text-slate-500 mb-2">
-                          Received: {new Date(booking.created_at).toLocaleDateString()}
-                        </div>
-                        {booking.status === 'accepted' && (
-                          <div className="text-sm text-green-600 font-medium">
-                            ✅ Session matched! You can now connect with {booking.customer_name || 'the customer'}
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4" />
+                            <span>{new Date(booking.start_time).toLocaleString()}</span>
                           </div>
-                        )}
+                          <div className="flex items-center gap-2">
+                            <Clock className="w-4 h-4" />
+                            <span>{booking.duration} minutes • {booking.activity}</span>
+                          </div>
+                          {booking.note && (
+                            <div className="flex items-start gap-2">
+                              <MessageCircle className="w-4 h-4 mt-0.5" />
+                              <span>"{booking.note}"</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <Badge 
-                        variant={
-                          booking.status === 'accepted' ? 'default' : 
-                          booking.status === 'declined' ? 'destructive' : 
-                          'secondary'
-                        }
-                      >
-                        {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
-                      </Badge>
+                      <div className="ml-4">
+                        <Badge 
+                          variant={
+                            booking.status === 'accepted' ? 'default' : 
+                            booking.status === 'rejected' ? 'destructive' : 
+                            'secondary'
+                          }
+                        >
+                          {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                        </Badge>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
               ))}
-              
+
               {allBookings.length === 0 && (
-                <div className="text-center py-8">
-                  <MessageCircle className="h-12 w-12 text-slate-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-medium text-slate-900 mb-2">No requests yet</h3>
-                  <p className="text-slate-500">Booking requests will appear here once customers start requesting sessions.</p>
-                </div>
+                <Card>
+                  <CardContent className="text-center py-12">
+                    <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No bookings yet</h3>
+                    <p className="text-gray-500">Your bookings will appear here once customers start requesting sessions.</p>
+                  </CardContent>
+                </Card>
               )}
             </div>
           </TabsContent>
@@ -1013,14 +1156,14 @@ const CompanionDashboard = () => {
 };
 
 // Protected Route Component
-const ProtectedRoute = ({ children, requiredUserType }) => {
+const ProtectedRoute = ({ children, requiredRole }) => {
   const { user, token } = useAuth();
   
   if (!token) {
     return <Navigate to="/" replace />;
   }
   
-  if (requiredUserType && user?.user_type !== requiredUserType) {
+  if (requiredRole && user?.role !== requiredRole) {
     return <Navigate to="/dashboard" replace />;
   }
   
@@ -1033,7 +1176,7 @@ function App() {
   const [needsOnboarding, setNeedsOnboarding] = useState(null);
   
   useEffect(() => {
-    if (user?.user_type === 'companion') {
+    if (user?.role === 'companion') {
       checkOnboardingStatus();
     } else {
       setNeedsOnboarding(false);
@@ -1042,29 +1185,31 @@ function App() {
   
   const checkOnboardingStatus = async () => {
     try {
-      const response = await axios.get(`${API}/onboarding/status`);
-      setNeedsOnboarding(!response.data.completed);
+      // Check if companion has completed onboarding by looking for profile
+      const response = await axios.get(`${API}/companions`);
+      const hasProfile = response.data.some(comp => comp.user_id === user.id);
+      setNeedsOnboarding(!hasProfile);
     } catch (error) {
-      console.error('Error checking onboarding status:', error);
+      // If error accessing companions, assume they need onboarding
       setNeedsOnboarding(true);
     }
   };
   
   // Show loading while checking onboarding status
-  if (token && user?.user_type === 'companion' && needsOnboarding === null) {
+  if (token && user?.role === 'companion' && needsOnboarding === null) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600 mx-auto mb-4"></div>
-          <p className="text-slate-600">Checking your profile...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Checking your profile...</p>
         </div>
       </div>
     );
   }
   
   // Show onboarding for companions who haven't completed it
-  if (token && user?.user_type === 'companion' && needsOnboarding === true) {
-    return <OnboardingFlow />;
+  if (token && user?.role === 'companion' && needsOnboarding === true) {
+    return <OnboardingWizard />;
   }
   
   return (
@@ -1078,14 +1223,14 @@ function App() {
           
           {/* Protected Routes */}
           <Route path="/onboarding" element={
-            <ProtectedRoute requiredUserType="companion">
-              <OnboardingFlow />
+            <ProtectedRoute requiredRole="companion">
+              <OnboardingWizard />
             </ProtectedRoute>
           } />
           
           <Route path="/dashboard" element={
             <ProtectedRoute>
-              {user?.user_type === 'customer' ? <CompanionFeed /> : <CompanionDashboard />}
+              {user?.role === 'customer' ? <CustomerDashboard /> : <CompanionDashboard />}
             </ProtectedRoute>
           } />
         </Routes>
