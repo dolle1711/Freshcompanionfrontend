@@ -748,38 +748,56 @@ const ProtectedRoute = ({ children, requiredUserType }) => {
 // Main App Component
 function App() {
   const { user, token } = useAuth();
-  const [needsOnboarding, setNeedsOnboarding] = useState(false);
+  const [needsOnboarding, setNeedsOnboarding] = useState(null); // null = checking, true = needs, false = completed
   
   useEffect(() => {
     // Check if companion needs onboarding
     if (user?.user_type === 'companion') {
       checkOnboardingStatus();
+    } else {
+      setNeedsOnboarding(false);
     }
   }, [user]);
   
   const checkOnboardingStatus = async () => {
     try {
-      await axios.get(`${API}/onboarding/questions`);
-      // If we can fetch questions, check if profile exists
-      // For now, we'll assume if they're a companion and logged in, they might need onboarding
-      // This could be improved with a proper profile check endpoint
-      setNeedsOnboarding(false);
+      // Check if companion profile exists
+      const response = await axios.get(`${API}/companions/profiles`);
+      const userProfile = response.data.find(profile => profile.companion_id === user.id);
+      
+      if (userProfile) {
+        setNeedsOnboarding(false); // Profile exists, no onboarding needed
+      } else {
+        setNeedsOnboarding(true); // No profile, needs onboarding
+      }
     } catch (error) {
-      // If there's an error, they might need onboarding
-      if (error.response?.status === 403) {
+      // If can't access profiles (customer-only endpoint), try a different approach
+      // Check if they have onboarding responses
+      try {
+        await axios.get(`${API}/onboarding/questions`);
+        // If they can access questions, they might need onboarding
+        setNeedsOnboarding(true);
+      } catch (questionError) {
         setNeedsOnboarding(false);
       }
     }
   };
   
-  // Show onboarding for companions who haven't completed it
-  if (token && user?.user_type === 'companion' && needsOnboarding) {
+  // Show loading while checking onboarding status
+  if (token && user?.user_type === 'companion' && needsOnboarding === null) {
     return (
-      <AuthProvider>
-        <OnboardingFlow />
-        <Toaster />
-      </AuthProvider>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Checking your profile...</p>
+        </div>
+      </div>
     );
+  }
+  
+  // Show onboarding for companions who haven't completed it
+  if (token && user?.user_type === 'companion' && needsOnboarding === true) {
+    return <OnboardingFlow />;
   }
   
   return (
