@@ -635,6 +635,7 @@ const CompanionDashboard = () => {
   
   useEffect(() => {
     fetchBookings();
+    fetchAllBookings();
   }, []);
   
   const fetchBookings = async () => {
@@ -650,6 +651,15 @@ const CompanionDashboard = () => {
       });
     } finally {
       setLoading(false);
+    }
+  };
+  
+  const fetchAllBookings = async () => {
+    try {
+      const response = await axios.get(`${API}/bookings/all`);
+      setAllBookings(response.data);
+    } catch (error) {
+      console.error('Error fetching all bookings:', error);
     }
   };
   
