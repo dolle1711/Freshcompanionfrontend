@@ -479,19 +479,26 @@ const CustomerDashboard = () => {
       </nav>
       
       <div className="max-w-7xl mx-auto p-6">
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* Mood Selector */}
-          <div className="md:col-span-1">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Activity className="h-5 w-5 mr-2" />
-                  Your Mood Today
-                </CardTitle>
-                <CardDescription>
-                  Adjust these to find companions who match your current vibe
-                </CardDescription>
-              </CardHeader>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="matches">Find Matches</TabsTrigger>
+            <TabsTrigger value="requests">My Requests ({myRequests.length})</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="matches">
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Mood Selector */}
+              <div className="md:col-span-1">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Activity className="h-5 w-5 mr-2" />
+                      Your Mood Today
+                    </CardTitle>
+                    <CardDescription>
+                      Adjust these to find companions who match your current vibe
+                    </CardDescription>
+                  </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-3">
                   <Label>Energy Level: {mood.energy_preference}</Label>
