@@ -761,25 +761,12 @@ function App() {
   
   const checkOnboardingStatus = async () => {
     try {
-      // Check if companion profile exists
-      const response = await axios.get(`${API}/companions/profiles`);
-      const userProfile = response.data.find(profile => profile.companion_id === user.id);
-      
-      if (userProfile) {
-        setNeedsOnboarding(false); // Profile exists, no onboarding needed
-      } else {
-        setNeedsOnboarding(true); // No profile, needs onboarding
-      }
+      const response = await axios.get(`${API}/onboarding/status`);
+      setNeedsOnboarding(!response.data.completed);
     } catch (error) {
-      // If can't access profiles (customer-only endpoint), try a different approach
-      // Check if they have onboarding responses
-      try {
-        await axios.get(`${API}/onboarding/questions`);
-        // If they can access questions, they might need onboarding
-        setNeedsOnboarding(true);
-      } catch (questionError) {
-        setNeedsOnboarding(false);
-      }
+      console.error('Error checking onboarding status:', error);
+      // If error, assume they need onboarding
+      setNeedsOnboarding(true);
     }
   };
   
