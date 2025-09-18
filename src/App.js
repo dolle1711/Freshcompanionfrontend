@@ -253,9 +253,9 @@ const OnboardingFlow = () => {
         description: "Your companion profile has been generated. Welcome to CompanionMatch!",
       });
       
-      // Wait a moment then redirect to dashboard
+      // Wait a moment then reload to trigger proper redirect
       setTimeout(() => {
-        window.location.href = '/dashboard';
+        window.location.reload();
       }, 2000);
       
     } catch (error) {
