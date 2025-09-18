@@ -243,18 +243,21 @@ const OnboardingFlow = () => {
         answer: answer
       }));
       
-      await axios.post(`${API}/onboarding/submit`, {
+      const response = await axios.post(`${API}/onboarding/submit`, {
         companion_id: user.id,
         answers: answerArray
       });
       
       toast({
-        title: "Success!",
-        description: "Your profile has been created successfully.",
+        title: "🎉 Profile Created Successfully!",
+        description: "Your companion profile has been generated. Welcome to CompanionMatch!",
       });
       
-      // Redirect to companion dashboard
-      window.location.reload();
+      // Wait a moment then redirect to dashboard
+      setTimeout(() => {
+        window.location.href = '/dashboard';
+      }, 2000);
+      
     } catch (error) {
       toast({
         title: "Error",
