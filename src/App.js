@@ -936,7 +936,13 @@ const CompanionDashboard = () => {
 
   const handleBookingResponse = async (bookingId, status) => {
     try {
-      await axios.patch(`${API}/bookings/${bookingId}?status=${status}`);
+      if (status === 'accepted') {
+        // Use the new dedicated accept endpoint
+        await axios.post(`${API}/bookings/${bookingId}/accept`);
+      } else {
+        // Use the general patch endpoint for rejection
+        await axios.patch(`${API}/bookings/${bookingId}?status=${status}`);
+      }
       
       toast({
         title: "Success!",
