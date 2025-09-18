@@ -919,14 +919,13 @@ const CompanionDashboard = () => {
 
   const fetchProfile = async () => {
     try {
-      // This would ideally be a dedicated endpoint to get companion profile
-      const response = await axios.get(`${API}/companions`);
-      const myProfile = response.data.find(comp => comp.user_id === user.id);
-      if (myProfile) {
-        setProfile(myProfile);
+      // Use the dedicated endpoint to get companion profile
+      const response = await axios.get(`${API}/companions/me`);
+      if (response.data) {
+        setProfile(response.data);
         setVibeUpdate({
-          vibe: myProfile.vibe,
-          availability: myProfile.availability
+          vibe: response.data.vibe || '',
+          availability: response.data.availability || ''
         });
       }
     } catch (error) {
