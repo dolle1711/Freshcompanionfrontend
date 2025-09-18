@@ -1196,12 +1196,12 @@ function App() {
   
   const checkOnboardingStatus = async () => {
     try {
-      // Check if companion has completed onboarding by looking for profile
-      const response = await axios.get(`${API}/companions`);
-      const hasProfile = response.data.some(comp => comp.user_id === user.id);
-      setNeedsOnboarding(!hasProfile);
+      // Check if companion has completed onboarding using the onboarded flag
+      const response = await axios.get(`${API}/users/me`);
+      setNeedsOnboarding(!response.data.onboarded);
     } catch (error) {
-      // If error accessing companions, assume they need onboarding
+      console.error('Error checking onboarding status:', error);
+      // If error, assume they need onboarding
       setNeedsOnboarding(true);
     }
   };
