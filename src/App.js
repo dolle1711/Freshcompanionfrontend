@@ -400,6 +400,8 @@ const CustomerDashboard = () => {
     activity_preference: 5
   });
   const [matches, setMatches] = useState([]);
+  const [myRequests, setMyRequests] = useState([]);
+  const [activeTab, setActiveTab] = useState('matches');
   const [loading, setLoading] = useState(false);
   const { user, logout } = useAuth();
   const { toast } = useToast();
