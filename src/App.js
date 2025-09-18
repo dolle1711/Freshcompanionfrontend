@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import axios from 'axios';
+import { motion, AnimatePresence } from 'framer-motion';
 import './App.css';
 
 // Import shadcn components
@@ -22,7 +23,7 @@ import { Checkbox } from './components/ui/checkbox';
 import { Progress } from './components/ui/progress';
 
 // Icons
-import { Heart, Users, Star, MessageCircle, Activity, Shield, ArrowRight, ArrowLeft, LogOut, CheckCircle, MapPin, Clock, User, Calendar, Send } from 'lucide-react';
+import { Heart, Users, Star, MessageCircle, Activity, Shield, ArrowRight, ArrowLeft, LogOut, CheckCircle, MapPin, Clock, User, Calendar, Send, Sparkles, Zap, Coffee, BookOpen, TreePine, Dumbbell, Palette, Music } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -67,6 +68,20 @@ const useAuth = () => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
+};
+
+// Enhanced micro tag icons mapping
+const getMicroTagIcon = (tag) => {
+  const iconMap = {
+    coffee: Coffee,
+    creative: Palette,
+    books: BookOpen,
+    nature: TreePine,
+    fitness: Dumbbell,
+    music: Music,
+    default: Sparkles
+  };
+  return iconMap[tag] || iconMap.default;
 };
 
 // Landing Page Component
@@ -122,7 +137,11 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 flex items-center justify-center p-4"
+    >
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
@@ -134,7 +153,13 @@ const LandingPage = () => {
           <p className="text-gray-600">Find meaningful connections with verified companions</p>
         </div>
 
-        <Card className="shadow-xl">
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
+          <Card className="shadow-xl backdrop-blur-sm bg-white/90 border-0">
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-lg" />
           <CardHeader>
             <Tabs value={isLogin ? "login" : "register"} className="w-full">
               <TabsList className="grid w-full grid-cols-2">
@@ -206,8 +231,9 @@ const LandingPage = () => {
             </form>
           </CardContent>
         </Card>
+          </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -361,14 +387,24 @@ const OnboardingWizard = ({ onComplete }) => {
   const progress = ((currentPage + 1) / totalPages) * 100;
   
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 p-4">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-rose-100 p-4"
+    >
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Your Companion Profile</h1>
           <p className="text-gray-600">Help us understand your personality to create perfect matches</p>
         </div>
         
-        <Card>
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
+          <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-xl">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-lg" />
           <CardHeader>
             <div className="flex justify-between items-center mb-4">
               <CardTitle>Step {currentPage + 1} of {totalPages}</CardTitle>
@@ -378,6 +414,13 @@ const OnboardingWizard = ({ onComplete }) => {
           </CardHeader>
           
           <CardContent className="space-y-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentPage}
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: -20, opacity: 0 }}
+              >
             {currentQuestions.map((question, index) => (
               <div key={question.id} className="space-y-4">
                 <div className="border-l-4 border-blue-500 pl-4">
@@ -392,6 +435,8 @@ const OnboardingWizard = ({ onComplete }) => {
                 {index < currentQuestions.length - 1 && <hr className="my-6" />}
               </div>
             ))}
+              </motion.div>
+            </AnimatePresence>
             
             <div className="flex justify-between pt-6">
               <Button
@@ -419,8 +464,9 @@ const OnboardingWizard = ({ onComplete }) => {
             </div>
           </CardContent>
         </Card>
+          </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -643,7 +689,11 @@ const CustomerDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-blue-100"
+    >
       {/* Header */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -672,7 +722,13 @@ const CustomerDashboard = () => {
 
           <TabsContent value="discover">
             {/* Mood Filter */}
-            <Card className="mb-6">
+            <motion.div
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.1 }}
+            >
+              <Card className="mb-6 backdrop-blur-sm bg-white/80 border-0 shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-blue-500/5 rounded-lg" />
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Activity className="h-5 w-5 mr-2" />
@@ -725,11 +781,19 @@ const CustomerDashboard = () => {
                 </div>
               </CardContent>
             </Card>
+            </motion.div>
 
             {/* Companions Grid */}
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <motion.div 
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+            >
               {companions.map((companion) => (
-                <Card key={companion.id} className="hover:shadow-lg transition-shadow">
+                <motion.div key={companion.id} whileHover={{ y: -4, scale: 1.02 }} transition={{ type: "spring", stiffness: 300 }}>
+                  <Card className="hover:shadow-xl transition-all duration-300 backdrop-blur-sm bg-white/90 border-0 overflow-hidden group">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <CardHeader className="pb-4">
                     <div className="flex items-start gap-3">
                       <Avatar className="w-12 h-12">
@@ -744,6 +808,12 @@ const CustomerDashboard = () => {
                           {companion.verified && (
                             <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">
                               ✓ Verified
+                            </Badge>
+                          )}
+                          {companion.compatibility_score && companion.compatibility_score > 0.8 && (
+                            <Badge variant="secondary" className="text-xs bg-yellow-100 text-yellow-700 flex items-center gap-1">
+                              <Sparkles className="w-3 h-3" />
+                              Perfect Match
                             </Badge>
                           )}
                         </div>
@@ -763,7 +833,7 @@ const CustomerDashboard = () => {
 
                   <CardContent className="space-y-4">
                     {/* Bio */}
-                    <p className="text-sm text-gray-600">{companion.bio_short}</p>
+                    <p className="text-sm text-gray-600 leading-relaxed">{companion.bio_short}</p>
                     
                     {/* Today's Vibe */}
                     <div className="bg-blue-50 rounded-lg p-3">
@@ -777,10 +847,16 @@ const CustomerDashboard = () => {
                     {/* Micro Tags */}
                     <div className="flex flex-wrap gap-1">
                       {companion.micro_tags?.slice(0, 4).map((tag) => (
-                        <Badge key={tag} variant="outline" className="text-xs">
+                        <Badge key={tag} variant="outline" className="text-xs flex items-center gap-1 hover:bg-blue-50 transition-colors">
+                          {React.createElement(getMicroTagIcon(tag), { className: "w-3 h-3" })}
                           {tag}
                         </Badge>
                       ))}
+                      {companion.micro_tags?.length > 4 && (
+                        <Badge variant="outline" className="text-xs text-gray-500">
+                          +{companion.micro_tags.length - 4} more
+                        </Badge>
+                      )}
                     </div>
 
                     {/* Price & Booking */}
@@ -791,15 +867,17 @@ const CustomerDashboard = () => {
                       <Button 
                         size="sm" 
                         onClick={() => handleBookCompanion(companion)}
-                        className="bg-blue-600 hover:bg-blue-700"
+                        className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
                       >
+                        <Zap className="w-4 h-4 mr-1" />
                         Book Session
                       </Button>
                     </div>
                   </CardContent>
                 </Card>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
             {companions.length === 0 && !loading && (
               <Card>
@@ -820,7 +898,12 @@ const CustomerDashboard = () => {
           <TabsContent value="bookings">
             <div className="space-y-4">
               {bookings.map((booking) => (
-                <Card key={booking.id}>
+                <motion.div
+                  key={booking.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-lg hover:shadow-xl transition-all duration-200">
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start">
                       <div className="flex-1">
@@ -858,6 +941,7 @@ const CustomerDashboard = () => {
                     </div>
                   </CardContent>
                 </Card>
+                </motion.div>
               ))}
 
               {bookings.length === 0 && (
@@ -883,7 +967,7 @@ const CustomerDashboard = () => {
         }}
         companion={selectedCompanion}
       />
-    </div>
+    </motion.div>
   );
 };
 
@@ -981,7 +1065,11 @@ const CompanionDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-rose-100"
+    >
       {/* Header */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1004,7 +1092,13 @@ const CompanionDashboard = () => {
       <div className="max-w-4xl mx-auto p-6">
         {/* Vibe Update Section */}
         {profile && (
-          <Card className="mb-6">
+          <motion.div
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.1 }}
+          >
+            <Card className="mb-6 backdrop-blur-sm bg-white/80 border-0 shadow-lg">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-lg" />
             <CardHeader>
               <CardTitle>Update Your Vibe</CardTitle>
               <CardDescription>Let customers know your current mood and availability</CardDescription>
@@ -1042,6 +1136,7 @@ const CompanionDashboard = () => {
               </Button>
             </CardContent>
           </Card>
+          </motion.div>
         )}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
@@ -1053,7 +1148,12 @@ const CompanionDashboard = () => {
           <TabsContent value="pending">
             <div className="space-y-4">
               {pendingBookings.map((booking) => (
-                <Card key={booking.id}>
+                <motion.div
+                  key={booking.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                >
+                  <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-lg hover:shadow-xl transition-all duration-200">
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex-1">
@@ -1082,7 +1182,7 @@ const CompanionDashboard = () => {
                     <div className="flex space-x-3">
                       <Button
                         onClick={() => handleBookingResponse(booking.id, 'accepted')}
-                        className="bg-green-600 hover:bg-green-700"
+                        className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
                       >
                         Accept
                       </Button>
@@ -1095,6 +1195,7 @@ const CompanionDashboard = () => {
                     </div>
                   </CardContent>
                 </Card>
+                </motion.div>
               ))}
 
               {pendingBookings.length === 0 && (
@@ -1112,7 +1213,12 @@ const CompanionDashboard = () => {
           <TabsContent value="all">
             <div className="space-y-4">
               {allBookings.map((booking) => (
-                <Card key={booking.id} className={`border-l-4 ${
+                <motion.div
+                  key={booking.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <Card className={`backdrop-blur-sm bg-white/90 border-0 shadow-lg hover:shadow-xl transition-all duration-200 border-l-4 ${
                   booking.status === 'accepted' ? 'border-l-green-500' :
                   booking.status === 'rejected' ? 'border-l-red-500' :
                   'border-l-yellow-500'
@@ -1154,6 +1260,7 @@ const CompanionDashboard = () => {
                     </div>
                   </CardContent>
                 </Card>
+                </motion.div>
               ))}
 
               {allBookings.length === 0 && (
@@ -1169,7 +1276,7 @@ const CompanionDashboard = () => {
           </TabsContent>
         </Tabs>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
