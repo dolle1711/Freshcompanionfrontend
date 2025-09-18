@@ -758,57 +758,106 @@ const CompanionDashboard = () => {
       </nav>
       
       <div className="max-w-4xl mx-auto p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">Pending Requests</h2>
-          <Badge variant="secondary">{bookings.length} new requests</Badge>
-        </div>
-        
-        <div className="space-y-4">
-          {bookings.map((booking) => (
-            <Card key={booking.id}>
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">New Booking Request</h3>
-                    <p className="text-gray-600 mb-2">
-                      {booking.message || "A customer would like to book a session with you."}
-                    </p>
-                    <div className="text-sm text-gray-500">
-                      Customer Preferences: Energy {booking.mood_context.energy_preference}/10, 
-                      Communication {booking.mood_context.communication_preference}/10, 
-                      Activity {booking.mood_context.activity_preference}/10
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex space-x-3">
-                  <Button
-                    onClick={() => respondToBooking(booking.id, 'accepted')}
-                    className="bg-green-600 hover:bg-green-700"
-                  >
-                    Accept Request
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => respondToBooking(booking.id, 'declined')}
-                  >
-                    Decline
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="pending">Pending Requests ({bookings.length})</TabsTrigger>
+            <TabsTrigger value="all">All Requests ({allBookings.length})</TabsTrigger>
+          </TabsList>
           
-          {bookings.length === 0 && !loading && (
-            <Card>
-              <CardContent className="text-center py-12">
-                <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No pending requests</h3>
-                <p className="text-gray-500">New booking requests will appear here.</p>
-              </CardContent>
-            </Card>
-          )}
-        </div>
+          <TabsContent value="pending">
+            <div className="space-y-4">
+              {bookings.map((booking) => (
+                <Card key={booking.id}>
+                  <CardContent className="p-6">
+                    <div className="flex justify-between items-start mb-4">
+                      <div>
+                        <h3 className="text-lg font-semibold mb-2">Request from Customer</h3>
+                        <p className="text-gray-600 mb-2">
+                          {booking.message || "A customer would like to book a session with you."}
+                        </p>
+                        <div className="text-sm text-gray-500">
+                          Customer Preferences: Energy {booking.mood_context.energy_preference}/10, 
+                          Communication {booking.mood_context.communication_preference}/10, 
+                          Activity {booking.mood_context.activity_preference}/10
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex space-x-3">
+                      <Button
+                        onClick={() => respondToBooking(booking.id, 'accepted')}
+                        className="bg-green-600 hover:bg-green-700"
+                      >
+                        Accept Request
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => respondToBooking(booking.id, 'declined')}
+                      >
+                        Decline
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              
+              {bookings.length === 0 && !loading && (
+                <Card>
+                  <CardContent className="text-center py-12">
+                    <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No pending requests</h3>
+                    <p className="text-gray-500">New booking requests will appear here.</p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="all">
+            <div className="space-y-4">
+              {allBookings.map((booking) => (
+                <Card key={booking.id} className={`border-l-4 ${
+                  booking.status === 'accepted' ? 'border-l-green-500' :
+                  booking.status === 'declined' ? 'border-l-red-500' :
+                  'border-l-yellow-500'
+                }`}>
+                  <CardContent className="p-6">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h3 className="text-lg font-semibold mb-2">
+                          Request from {booking.customer_name}
+                        </h3>
+                        <p className="text-gray-600 mb-2">
+                          {booking.message || "A customer would like to book a session with you."}
+                        </p>
+                        <div className="text-sm text-gray-500">
+                          Received: {new Date(booking.created_at).toLocaleDateString()}
+                        </div>
+                      </div>
+                      <Badge 
+                        variant={
+                          booking.status === 'accepted' ? 'default' : 
+                          booking.status === 'declined' ? 'destructive' : 
+                          'secondary'
+                        }
+                      >
+                        {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              
+              {allBookings.length === 0 && (
+                <div className="text-center py-8">
+                  <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">No requests yet</h3>
+                  <p className="text-gray-500">Booking requests will appear here once customers start requesting sessions.</p>
+                </div>
+              )}
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
