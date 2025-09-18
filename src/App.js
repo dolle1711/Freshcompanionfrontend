@@ -1223,7 +1223,7 @@ function App() {
   
   // Show onboarding for companions who haven't completed it
   if (token && user?.role === 'companion' && needsOnboarding === true) {
-    return <OnboardingWizard />;
+    return <OnboardingWizard onComplete={() => setNeedsOnboarding(false)} />;
   }
   
   return (
