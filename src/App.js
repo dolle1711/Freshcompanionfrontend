@@ -94,11 +94,22 @@ const LandingPage = () => {
       
       const response = await axios.post(`${API}${endpoint}`, payload);
       
+      // Set token first for subsequent API calls
       login(response.data.user, response.data.access_token);
-      toast({
-        title: isLogin ? "Welcome back!" : "Account created!",
-        description: "Successfully authenticated.",
-      });
+      
+      // For companions, check onboarded status
+      if (response.data.user.role === 'companion' && !response.data.user.onboarded) {
+        // User needs onboarding - the dashboard will handle this
+        toast({
+          title: isLogin ? "Welcome back!" : "Account created!",
+          description: "Complete your profile to get started.",
+        });
+      } else {
+        toast({
+          title: isLogin ? "Welcome back!" : "Account created!",
+          description: "Successfully authenticated.",
+        });
+      }
     } catch (error) {
       toast({
         title: "Error",
