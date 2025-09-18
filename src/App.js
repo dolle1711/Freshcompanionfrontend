@@ -264,12 +264,15 @@ const OnboardingWizard = ({ onComplete }) => {
       
       toast({
         title: "Success!",
-        description: "Your companion profile has been created successfully.",
+        description: "Your companion profile has been created successfully. Welcome to CompanionMatch!",
       });
       
-      setTimeout(() => {
-        window.location.reload();
-      }, 2000);
+      // Call the completion callback to update the parent state
+      if (onComplete) {
+        setTimeout(() => {
+          onComplete();
+        }, 2000);
+      }
       
     } catch (error) {
       toast({
