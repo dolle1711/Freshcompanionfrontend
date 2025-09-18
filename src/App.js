@@ -446,7 +446,17 @@ const CustomerDashboard = () => {
   
   useEffect(() => {
     findMatches();
+    fetchMyRequests();
   }, []);
+  
+  const fetchMyRequests = async () => {
+    try {
+      const response = await axios.get(`${API}/bookings/all`);
+      setMyRequests(response.data);
+    } catch (error) {
+      console.error('Error fetching requests:', error);
+    }
+  };
   
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-teal-50">
