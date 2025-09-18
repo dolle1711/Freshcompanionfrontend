@@ -615,8 +615,14 @@ const CustomerDashboard = () => {
                         </div>
                       </div>
                       
-                      <Button onClick={() => requestBooking(match.companion_id)}>
-                        Send Request
+                      <Button 
+                        onClick={() => requestBooking(match.companion_id)}
+                        disabled={match.hasRequested || myRequests.some(req => req.companion_id === match.companion_id)}
+                      >
+                        {match.hasRequested || myRequests.some(req => req.companion_id === match.companion_id) 
+                          ? "Request Sent" 
+                          : "Send Request"
+                        }
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Button>
                     </div>
