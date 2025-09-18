@@ -626,6 +626,55 @@ const CustomerDashboard = () => {
             </div>
           </div>
         </div>
+      </TabsContent>
+      
+      <TabsContent value="requests">
+        <Card>
+          <CardHeader>
+            <CardTitle>My Booking Requests</CardTitle>
+            <CardDescription>Track your sent booking requests and their status</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {myRequests.map((request) => (
+                <Card key={request.id} className="border-l-4 border-l-blue-500">
+                  <CardContent className="p-4">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h3 className="font-semibold">Request to {request.companion_name}</h3>
+                        <p className="text-sm text-gray-600 mt-1">
+                          {request.message || "Hi! I'd love to connect with you."}
+                        </p>
+                        <div className="text-xs text-gray-500 mt-2">
+                          Sent: {new Date(request.created_at).toLocaleDateString()}
+                        </div>
+                      </div>
+                      <Badge 
+                        variant={
+                          request.status === 'accepted' ? 'default' : 
+                          request.status === 'declined' ? 'destructive' : 
+                          'secondary'
+                        }
+                      >
+                        {request.status.charAt(0).toUpperCase() + request.status.slice(1)}
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              
+              {myRequests.length === 0 && (
+                <div className="text-center py-8">
+                  <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">No requests sent yet</h3>
+                  <p className="text-gray-500">Go to the matches tab to find and request companions.</p>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </TabsContent>
+    </Tabs>
       </div>
     </div>
   );
