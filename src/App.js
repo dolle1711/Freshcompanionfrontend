@@ -615,6 +615,8 @@ const CustomerDashboard = () => {
 // Companion Dashboard Component
 const CompanionDashboard = () => {
   const [bookings, setBookings] = useState([]);
+  const [allBookings, setAllBookings] = useState([]);
+  const [activeTab, setActiveTab] = useState('pending');
   const [loading, setLoading] = useState(false);
   const { user, logout } = useAuth();
   const { toast } = useToast();
