@@ -670,7 +670,8 @@ const CompanionDashboard = () => {
         title: "Success!",
         description: `Booking ${response} successfully.`,
       });
-      fetchBookings(); // Refresh the list
+      fetchBookings(); // Refresh pending bookings
+      fetchAllBookings(); // Refresh all bookings
     } catch (error) {
       toast({
         title: "Error",
