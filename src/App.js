@@ -435,6 +435,17 @@ const CustomerDashboard = () => {
         title: "Request Sent!",
         description: "Your booking request has been sent to the companion.",
       });
+      
+      // Refresh requests list to show new request
+      fetchMyRequests();
+      
+      // Mark this companion as requested (you could also store this in state)
+      setMatches(prev => prev.map(match => 
+        match.companion_id === companionId 
+          ? {...match, hasRequested: true}
+          : match
+      ));
+      
     } catch (error) {
       toast({
         title: "Error",
